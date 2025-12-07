@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>My Blog</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+
+      <header>
+        <h1>My Blog</h1>
+        <form action="/search" method="POST" class="search-box">
+          <label>キーワード検索:</label>
+          <input type="text" name="keyword" required />
+          <button type="submit">検索</button>
+        </form>
+      </header>
+
+      <section class="new-post">
+        <h2>新しいブログを追加</h2>
+
+        <form action="/" method="POST" class="post-form">
+          <label>タイトル:</label>
+          <input type="text" name="title" required />
+
+          <label>投稿日:</label>
+          <input type="date" name="date" required />
+
+          <label>内容:</label>
+          <textarea name="content" rows="3" required></textarea>
+
+          <button type="submit" class="add-btn">追加</button>
+        </form>
+      </section>
+
+      <% posts.forEach(post => { %>
+      <div class="post-card">
+        <h3><%= post.title %></h3>
+        <p class="date">投稿日: <%= post.date.toISOString().slice(0, 10) %></p>
+        <p><%= post.content %></p>
+      </div>
+      <% }) %>
+
+    </div>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>検索結果</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+
+      <h1>キーワード検索結果「<%= keyword %>」</h1>
+
+      <% posts.forEach(post => { %>
+      <div class="post-card">
+        <h3><%= post.title %></h3>
+        <p class="date">投稿日: <%= post.date.toISOString().slice(0, 10) %></p>
+        <p><%= post.content %></p>
+      </div>
+      <% }) %>
+
+      <a href="/" class="back-btn">戻る</a>
+    </div>
+  </body>
+</html>
