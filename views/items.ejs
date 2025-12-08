@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>収支一覧</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="wrapper">
+
+<header>家計簿</header>
+
+<!-- ========================= -->
+<!-- サマリーカード -->
+<!-- ========================= -->
+<div class="card summary-card">
+  <h2>サマリー</h2>
+  <p class="summary-text">総収入：<strong><%= totalIncome %></strong> 円</p>
+  <p class="summary-text">総支出：<strong><%= totalExpense %></strong> 円</p>
+  <p class="summary-text">残高：<strong><%= balance %></strong> 円</p>
+
+  <!-- 円グラフ -->
+  <div class="chart-wrapper">
+    <canvas id="balanceChart"></canvas>
+  </div>
+</div>
+
+<!-- ========================= -->
+<!-- フィルタカード -->
+<!-- ========================= -->
+<div class="card">
+  <form method="GET">
+    <label>収支区分フィルタ</label>
+    <select name="type">
+      <option value="">すべて</option>
+      <option value="income">収入のみ</option>
+      <option value="expense">支出のみ</option>
+    </select>
+
+    <label>期間フィルタ</label>
+    <input type="date" name="start" />
+    <input type="date" name="end" />
+
+    <button class="filter-btn">フィルタを適用</button>
+  </form>
+</div>
+
+<!-- ========================= -->
+<!-- 新規登録ボタン -->
+<!-- ========================= -->
+<a class="button new-btn" href="/items/new">＋ 新規登録</a>
+
+<!-- ========================= -->
+<!-- 一覧カード -->
+<!-- ========================= -->
+<% items.forEach(item => { %>
+  <div class="card item-card">
+
+    <!-- 編集ボタン -->
+    <a href="/items/<%= item.id %>/edit" class="edit-btn">✎</a>
+
+    <!-- 削除ボタン -->
+    <form method="POST" action="/items/<%= item.id %>/delete" class="delete-form">
+      <button class="delete-btn">✕</button>
+    </form>
+
+    <!-- カード全体クリック → 詳細 -->
+    <a href="/items/<%= item.id %>/detail" class="card-link"></a>
+
+    <div class="item-title">
+      <%= item.event %>
+
+      <% if (item.type === "income") { %>
+        <span class="amount-income">＋<%= item.amount %></span>
+      <% } else { %>
+        <span class="amount-expense">−<%= item.amount %></span>
+      <% } %>
+    </div>
+
+    <p class="item-date"><%= item.createdAt.toLocaleDateString() %></p>
+  </div>
+<% }) %>
+
+
+<div class="logout">
+  <a href="/logout">ログアウト</a>
+</div>
+
+</div><!-- wrapper -->
+
+<!-- ========================= -->
+<!-- 円グラフスクリプト -->
+<!-- ========================= -->
+<script>
+  // EJS の値を一度 HTML に埋め込んで JS に渡す
+  const chartData = JSON.parse(`{
+    "income": "<%= totalIncome %>",
+    "expense": "<%= totalExpense %>"
+  }`);
+
+  const ctx = document.getElementById('balanceChart');
+
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: ['収入', '支出'],
+      datasets: [{
+        data: [Number(chartData.income), Number(chartData.expense)],
+        backgroundColor: ['#7EC8E3', '#F4A9C4'],
+        borderWidth: 0
+      }]
+    },
+    options: {
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+</script>
+
+
+</body>
+</html>

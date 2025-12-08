@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>編集</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+
+<body>
+<div class="wrapper">
+
+<header>編集</header>
+
+<div class="card edit-card">
+  <h2>収支を編集する</h2>
+
+  <form method="POST">
+    <label>項目名</label>
+    <input type="text" name="event" value="<%= item.event %>" required />
+
+    <label>金額</label>
+    <input type="number" name="amount" value="<%= item.amount %>" required />
+
+    <label>区分</label>
+    <select name="type" required>
+      <option value="income" <%= item.type === "income" ? "selected" : "" %>>収入</option>
+      <option value="expense" <%= item.type === "expense" ? "selected" : "" %>>支出</option>
+    </select>
+
+    <label>メモ</label>
+    <textarea name="memo" rows="4"><%= item.memo %></textarea>
+
+    <button class="submit-btn">更新する</button>
+  </form>
+
+  <a href="/items" class="button back-btn">戻る</a>
+</div>
+
+</div>
+</body>
+</html>

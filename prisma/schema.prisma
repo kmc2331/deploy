@@ -13,9 +13,21 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Post {
+model User {
   id        Int      @id @default(autoincrement())
-  title     String
-  content   String
-  date      DateTime
+  email     String   @unique
+  password  String
+  items     Item[]
+}
+
+model Item {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  event     String
+  amount    Int
+  type      String   // "income" or "expense"
+  memo      String?
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
 }

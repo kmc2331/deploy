@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>詳細</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header>詳細</header>
+
+<div class="container">
+  <div class="card">
+
+    <h2><%= item.event %></h2>
+
+    <p>
+      金額：
+      <% if(item.type==="income"){ %>
+        <span style="color:#37a837;">＋<%= item.amount %></span>
+      <% } else { %>
+        <span style="color:#ff4f6d;">−<%= item.amount %></span>
+      <% } %>
+    </p>
+
+    <p>区分：<%= item.type === "income" ? "収入" : "支出" %></p>
+    <p>日付：<%= item.createdAt.toLocaleDateString() %></p>
+
+    <% if(item.memo){ %>
+      <p>メモ：<%= item.memo %></p>
+    <% } %>
+
+    <a class="button" href="/items/<%= item.id %>/edit">編集</a>
+
+    <form action="/items/<%= item.id %>/delete" method="POST" style="margin-top:16px;">
+      <button style="background:#ff4f6d; color:white;">削除する</button>
+    </form>
+
+    <p style="margin-top:20px;">
+      <a href="/items">一覧に戻る</a>
+    </p>
+
+  </div>
+</div>
+
+</body>
+</html>

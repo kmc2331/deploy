@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>収支の新規登録</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+</head>
+
+<body>
+<div class="wrapper">
+
+  <header>収支の新規登録</header>
+
+  <div class="card">
+    <form action="/items/new" method="POST">
+
+      <label>項目名</label>
+      <input name="event" required />
+
+      <label>金額</label>
+      <input type="number" name="amount" required />
+
+      <label>収支区分</label>
+      <select name="type" required>
+        <option value="income">収入</option>
+        <option value="expense">支出</option>
+      </select>
+
+      <label>メモ（任意）</label>
+      <textarea name="memo" rows="3"></textarea>
+
+      <button>登録する</button>
+    </form>
+  </div>
+
+  <div class="logout" style="margin-top:20px;">
+    <a href="/items">一覧に戻る</a>
+  </div>
+
+</div>
+</body>
+</html>

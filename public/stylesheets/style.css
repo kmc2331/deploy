@@ -1,8 +1,265 @@
+/* -----------------------------
+   全体（背景カラー＋全体中央寄せ）
+----------------------------- */
 body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Hiragino Sans", sans-serif;
+  background: linear-gradient(135deg, #d8eaff, #ffe6f2);
+  background-attachment: fixed;
+  color: #444;
+  display: flex;
+  justify-content: center;
 }
 
-a {
-  color: #00B7FF;
+.wrapper {
+  width: 100%;
+  max-width: 780px;
+  padding: 40px 20px;
 }
+
+
+/* -----------------------------
+   ヘッダー（白カードではなく透明）
+----------------------------- */
+header {
+  text-align: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+/* -----------------------------
+   カード（角丸＋影＋白背景）
+----------------------------- */
+.card {
+  background: #ffffffdd;
+  backdrop-filter: blur(6px);
+  padding: 24px;
+  margin-bottom: 28px;
+  border-radius: 22px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+}
+
+/* -----------------------------
+   サマリー内のテキスト
+----------------------------- */
+.summary-text {
+  font-size: 18px;
+  margin: 6px 0;
+}
+
+/* -----------------------------
+   一覧カードのタイトル
+----------------------------- */
+.item-title {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+/* -----------------------------
+   お金の色
+----------------------------- */
+.amount-income {
+  color: #26b46b;
+  font-weight: bold;
+}
+
+.amount-expense {
+  color: #ff4f6d;
+  font-weight: bold;
+}
+
+/* -----------------------------
+   フォーム入力
+----------------------------- */
+input, select, textarea {
+  width: calc(100% - 4px);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  margin-top: 8px;
+  font-size: 16px;
+  background: white;
+  box-sizing: border-box;
+}
+
+
+/* -----------------------------
+   フィルタボタン
+----------------------------- */
+form button {
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(90deg, #BFF098, #6FD6FF);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 12px;
+  width: 100%;
+}
+form button:hover {
+  opacity: 0.85;
+}
+
+/* -----------------------------
+   + 新規登録ボタン
+----------------------------- */
+.button {
+  display: inline-block;
+  background: #7EC8E3; /* ←ふわ青系。好みで変えられる！ */
+  padding: 12px 20px;
+  border-radius: 16px;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s;
+  margin-bottom: 20px;
+}
+
+.button:hover {
+  background: #6BB7D4;
+  transform: translateY(-1px);
+}
+
+
+/* -----------------------------
+   ログアウトリンク
+----------------------------- */
+.logout {
+  text-align: center;
+  margin-top: 40px;
+}
+
+#balanceChart {
+  max-width: 250px;
+  height: 250px;
+  margin-left: auto;
+  margin-right: 40px;   /* ←ちょっと内側に寄せる（好みに合わせて変更OK） */
+  display: block;
+  margin-top: -100px; 
+}
+
+/* 削除ボタンの位置とデザイン（ズレない完全版） */
+.item-card {
+  position: relative;
+}
+
+.delete-form {
+  position: absolute;
+  top: 20px;   /* ← カードの上余白に合わせて調整 */
+  right: 20px; /* ← カードの右余白に合わせて調整 */
+  margin: 0;
+  padding: 0;
+}
+
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  background: #ff7b7b;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  box-shadow: 0 3px 8px rgba(255, 0, 0, 0.2);
+  transition: 0.2s;
+}
+
+.delete-btn:hover {
+  background: #ff4e4e;
+  transform: scale(1.08);
+}
+
+/* カード全体をクリック可能に（詳細へ遷移） */
+.card-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* カードのボタンはリンクの上に表示 */
+.delete-form,
+.edit-btn {
+  position: absolute;
+  z-index: 2;
+}
+
+/* 編集ボタン */
+.edit-btn {
+  top: 20px;
+  right: 60px;
+  width: 32px;
+  height: 32px;
+  background: #7EC8E3;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(0, 150, 255, 0.2);
+  transition: 0.2s;
+}
+.edit-btn:hover {
+  background: #4ab4d2;
+  transform: scale(1.08);
+}
+
+/* 削除ボタン */
+.delete-form {
+  top: 20px;
+  right: 20px;
+}
+
+.delete-btn {
+  width: 32px;
+  height: 32px;
+  background: #ff7b7b;
+  border: none;
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 3px 8px rgba(255, 0, 0, 0.2);
+  transition: 0.2s;
+}
+.delete-btn:hover {
+  background: #ff4e4e;
+  transform: scale(1.08);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px 0;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #8be1b1, #80d0ff);
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  margin-top: 25px;    /* ← 上に余白追加 */
+  margin-bottom: 35px; /* ← 下に大きく余白追加（←重要） */
+  transition: 0.2s;
+}
+
+
